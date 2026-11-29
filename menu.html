@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menù completo · Ottone, caffè e cocktail a Pescara</title>
+<meta name="description" content="Caffetteria, aperitivi e cocktail con i prezzi, la proposta del giorno e gli eventi della settimana di Ottone, Pescara.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EEE5">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Menù completo · Ottone">
+<meta property="og:description" content="Caffetteria, aperitivi, la proposta del giorno e gli eventi della settimana.">
+<meta property="og:url" content="https://carestiadavide2004-cmd.github.io/demo-menu-tv/menu.html">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-menu-tv/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="fonts/instrument-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="config.js" defer></script>
+<script src="js/dati.js" defer></script>
+<script src="js/sito.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#menuCompleto">Vai al menù</a>
+
+<header class="testata">
+  <div class="contenitore testata__in">
+    <a class="marchio" href="menu.html" aria-label="Ottone: menù completo"><svg viewBox="0 0 2609 779" aria-hidden="true"><use href="#logo"/></svg></a>
+    <span class="badge-demo">Progetto dimostrativo</span>
+  </div>
+</header>
+
+<main id="menuCompleto">
+  <div class="contenitore menu-stretto">
+    <div class="menu-testa">
+      <p class="eyebrow">Caffè e cocktail · Pescara</p>
+      <h1>Il menù</h1>
+      <p class="menu-stato" id="menuStato"></p>
+    </div>
+  </div>
+
+  <nav class="menu-salti" aria-label="Sezioni del menù">
+    <div class="contenitore menu-stretto">
+      <div class="salti">
+        <a href="#proposta">Proposta del giorno</a>
+        <a href="#caffetteria">Caffetteria</a>
+        <a href="#aperitivi">Aperitivi</a>
+        <a href="#eventi">Eventi</a>
+        <a href="#seguici">Seguici</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="contenitore menu-stretto">
+    <section class="menu-blocco" id="proposta" aria-labelledby="t-proposta">
+      <h2 id="t-proposta">Proposta del giorno</h2>
+      <div class="menu-promo" id="menuPromo"></div>
+    </section>
+
+    <section class="menu-blocco" id="caffetteria" aria-labelledby="t-caffetteria">
+      <h2 id="t-caffetteria">Caffetteria</h2>
+      <ul class="menu-voci" id="menuCaffetteria"></ul>
+      <p class="menu-nota">Latte d'avena e di soia senza sovrapprezzo.</p>
+    </section>
+
+    <section class="menu-blocco" id="aperitivi" aria-labelledby="t-aperitivi">
+      <h2 id="t-aperitivi">Aperitivi e cocktail</h2>
+      <ul class="menu-voci" id="menuAperitivi"></ul>
+      <p class="menu-nota">Ogni calice arriva con il nostro tagliere di benvenuto.</p>
+    </section>
+
+    <section class="menu-blocco" id="eventi" aria-labelledby="t-eventi">
+      <h2 id="t-eventi">Eventi</h2>
+      <ul class="menu-eventi" id="menuEventi"></ul>
+    </section>
+
+    <section class="menu-blocco" id="seguici" aria-labelledby="t-seguici">
+      <h2 id="t-seguici">Seguici</h2>
+      <div class="seguici">
+        <p class="seguici__handle"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg><span data-ig>@ottone.pescara</span></p>
+        <p>Le serate, i nuovi cocktail e la proposta del giorno. In questa demo il profilo è di fantasia.</p>
+      </div>
+      <div class="contatti-menu">
+        <a class="btn btn--primario" data-tel href="tel:+390850000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>Chiama lo 085 000 0000</a>
+        <a class="btn btn--linea" data-wa href="https://wa.me/393000000000" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Prenota un tavolo su WhatsApp</a>
+      </div>
+      <p class="menu-nota">Allergie o intolleranze? Chiedi al personale: ti diciamo tutti gli ingredienti di ogni preparazione.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="contenitore piede__in">
+    <div>
+      <a class="marchio" href="menu.html" aria-label="Ottone: menù completo"><svg viewBox="0 0 2609 779" aria-hidden="true"><use href="#logo"/></svg></a>
+      <p class="piede__testo">Caffè e cocktail · Via Esempio 12, Pescara · 085 000 0000</p>
+    </div>
+    <div class="piede__link">
+      <h2>Informazioni</h2>
+      <ul><li><a href="privacy.html">Privacy</a></li><li><a href="index.html">Il servizio dello schermo TV</a></li></ul>
+    </div>
+    <p class="piede__legale"><span data-legale></span><span class="badge-demo">Progetto dimostrativo</span></p>
+  </div>
+</footer>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 2609 779"><g transform="translate(20.0 750.0) scale(1 -1)"><path fill="currentColor" d="M223 -9Q145 -9 99.5 55Q54 119 54 243Q54 317 71 388Q88 459 118 520.5Q148 582 187.5 629.5Q227 677 272.5 703.5Q318 730 366 730Q444 730 489.5 666.5Q535 603 535 478Q535 404 518 333Q501 262 471 200.5Q441 139 401.5 91.5Q362 44 316.5 17.5Q271 -9 223 -9ZM221 17Q258 17 293.5 46.5Q329 76 360.5 127.5Q392 179 416 246.5Q440 314 453.5 390Q467 466 467 544Q467 704 368 704Q331 704 295.5 674.5Q260 645 228.5 593.5Q197 542 173 474.5Q149 407 135.5 331Q122 255 122 177Q122 17 221 17ZM652 -9Q618 -9 599 18Q580 45 593 105L676 467Q679 482 664 482L626 482Q612 482 612 495Q612 502 617 506Q622 510 629 510L665 510Q688 510 692 531L716 638Q719 649 730 649L771 649Q785 649 782 636L757 525Q754 510 769 510L826 510Q843 510 843 497Q843 482 822 482L768 482Q746 482 741 461L657 95Q652 73 658.5 60.5Q665 48 681 48Q704 48 723.5 74Q743 100 765 173Q769 186 778 186Q785 186 787 180Q789 174 784 158Q765 90 742.5 54Q720 18 697 4.5Q674 -9 652 -9ZM934 -9Q900 -9 881 18Q862 45 875 105L958 467Q961 482 946 482L908 482Q894 482 894 495Q894 502 899 506Q904 510 911 510L947 510Q970 510 974 531L998 638Q1001 649 1012 649L1053 649Q1067 649 1064 636L1039 525Q1036 510 1051 510L1108 510Q1125 510 1125 497Q1125 482 1104 482L1050 482Q1028 482 1023 461L939 95Q934 73 940.5 60.5Q947 48 963 48Q986 48 1005.5 74Q1025 100 1047 173Q1051 186 1060 186Q1067 186 1069 180Q1071 174 1066 158Q1047 90 1024.5 54Q1002 18 979 4.5Q956 -9 934 -9ZM1262 -9Q1200 -9 1164 42.5Q1128 94 1128 182Q1128 247 1149 307Q1170 367 1204.5 414Q1239 461 1281.5 488.5Q1324 516 1367 516Q1429 516 1465 465Q1501 414 1501 325Q1501 260 1480 200Q1459 140 1424.5 93Q1390 46 1347.5 18.5Q1305 -9 1262 -9ZM1260 15Q1292 15 1322.5 46Q1353 77 1378 128Q1403 179 1418 241.5Q1433 304 1433 367Q1433 492 1368 492Q1337 492 1306 461.5Q1275 431 1250.5 380Q1226 329 1211 266.5Q1196 204 1196 141Q1196 15 1260 15ZM1585 13L1680 412Q1685 434 1681.5 446.5Q1678 459 1663 459Q1645 459 1623.5 432.5Q1602 406 1575 332Q1571 319 1561 319Q1546 319 1553 337Q1575 406 1599.5 445Q1624 484 1649 500Q1674 516 1695 516Q1728 516 1742 491.5Q1756 467 1743 411L1718 303Q1717 296 1721 295Q1725 294 1728 300Q1767 381 1803 428.5Q1839 476 1871 496Q1903 516 1929 516Q1966 516 1983 486Q2000 456 1983 394L1907 104Q1900 76 1906 62Q1912 48 1928 48Q1948 48 1967.5 74.5Q1987 101 2008 175Q2011 186 2021 186Q2029 186 2030.5 180Q2032 174 2030 166Q2011 98 1989 59.5Q1967 21 1944.5 6Q1922 -9 1899 -9Q1863 -9 1845 21Q1827 51 1843 114L1920 404Q1931 443 1923.5 458Q1916 473 1902 473Q1880 473 1852 445.5Q1824 418 1795 370.5Q1766 323 1738 263Q1710 203 1687.5 138Q1665 73 1651 11Q1648 0 1637 0L1596 0Q1582 0 1585 13ZM2192 -9Q2139 -9 2107 32.5Q2075 74 2075 150Q2075 216 2098.5 281Q2122 346 2160 399Q2198 452 2243.5 484Q2289 516 2332 516Q2379 516 2399.5 493.5Q2420 471 2420 433Q2420 388 2388.5 343.5Q2357 299 2300.5 264Q2244 229 2168 212Q2146 207 2145 187Q2144 180 2144 172.5Q2144 165 2144 158Q2144 101 2163.5 72Q2183 43 2217 43Q2255 43 2290.5 78Q2326 113 2350 177Q2353 186 2362 186Q2368 186 2369.5 181Q2371 176 2369 169Q2337 81 2291.5 36Q2246 -9 2192 -9ZM2155 250Q2153 243 2157.5 238.5Q2162 234 2169 236Q2231 253 2273 287.5Q2315 322 2336.5 365Q2358 408 2358 449Q2358 491 2325 491Q2296 491 2262 457Q2228 423 2199 368Q2170 313 2155 250Z"/><circle cx="2493.5" cy="75.0" r="75.0" style="fill:var(--logo-punto,currentColor)"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.8c.2 2.6 2.4 4.9 5 5.2l1-1.2-1.6-.9-.8.6a3.8 3.8 0 0 1-2-2l.6-.8-.9-1.6z"/></symbol>
+</svg>
+</body>
+</html>

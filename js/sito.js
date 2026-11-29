@@ -60,16 +60,21 @@
   const giornata = $('#giornata');
   if (giornata && OT) {
     const d = OT.carica();
-    const nome = id => C.nomiScene[id] || id;
+    // nomi brevi con l'articolo, per frasi scorrevoli
+    const BREVE = { caffetteria: 'la caffetteria', aperitivi: 'gli aperitivi', promo: 'la promozione', eventi: 'gli eventi', qr: 'il QR del menù', social: 'i social' };
+    const nome = id => BREVE[id] || C.nomiScene[id] || id;
+    const elenco = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
     const fasce = d.fasce.filter(f => f.attiva).sort((a, b) => OT.minuti(a.dalle) - OT.minuti(b.dalle));
     giornata.innerHTML = fasce.map(f => `
       <li class="giornata__fascia">
-        <p class="giornata__ore">${esc(f.dalle)}<span>fino alle ${esc(f.alle)}</span></p>
-        <div><h3>${esc(f.nome)}</h3><p>Soprattutto <strong>${esc(nome(f.principale).toLowerCase())}</strong>${f.altre && f.altre.length ? ', alternata a ' + f.altre.map(x => esc(nome(x).toLowerCase())).join(', ') : ''}.</p></div>
+        <p class="giornata__ore">${esc(f.dalle)} – ${esc(f.alle)}</p>
+        <h3>${esc(f.nome)}</h3>
+        <p>Soprattutto <strong>${esc(nome(f.principale))}</strong>${f.altre && f.altre.length ? ', con ' + esc(elenco(f.altre.map(nome))) : ''}.</p>
       </li>`).join('') + `
       <li class="giornata__fascia giornata__fascia--fuori">
-        <p class="giornata__ore">Il resto<span>della giornata</span></p>
-        <div><h3>Rotazione</h3><p>Tutte le scene accese, una dopo l'altra, ognuna con la sua durata.</p></div>
+        <p class="giornata__ore">Il resto della giornata</p>
+        <h3>Rotazione</h3>
+        <p>Tutte le scene accese, una dopo l'altra.</p>
       </li>`;
     const barra = $('#barraOre');
     if (barra) {
@@ -79,6 +84,19 @@
         return `<span class="barra-ore__seg" style="left:${((s - da) / (a - da) * 100).toFixed(2)}%;width:${((e - s) / (a - da) * 100).toFixed(2)}%">${esc(f.nome)}</span>`;
       }).join('');
     }
+  }
+
+  /* ---------- Barra in basso sul telefono: compare quando i pulsanti principali non si vedono ---------- */
+  const barra = $('.barra-mobile');
+  const doppioni = $$('.hero__azioni, .finale__azioni');
+  if (barra && doppioni.length && 'IntersectionObserver' in window) {
+    const visti = new Set();
+    barra.classList.add('is-nascosta');
+    const io = new IntersectionObserver(voci => {
+      voci.forEach(v => { if (v.isIntersecting) visti.add(v.target); else visti.delete(v.target); });
+      barra.classList.toggle('is-nascosta', visti.size > 0);
+    });
+    doppioni.forEach(el => io.observe(el));
   }
 
   /* ---------- Menù completo (menu.html): legge gli stessi dati dello schermo ---------- */

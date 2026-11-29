@@ -74,6 +74,7 @@ ul, ol { list-style: none; }
 .icon-btn--pericolo { color: var(--errore); }
 @media (hover: hover) { .icon-btn:not([disabled]):hover { border-color: var(--linea-forte); } }
 
+.testata:not(.scuro) .badge-demo { color: var(--ottone); }
 .badge-demo { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; opacity: .8; }
 
 /* ---------- Testata delle pagine interne ---------- */
@@ -349,17 +350,22 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
 .testa-sezione .titolo { margin-top: 12px; }
 
 /* Apertura della presentazione */
-.hero { position: relative; overflow: hidden; padding-block: 12px clamp(64px, 9vw, 112px); }
-.hero .testata { background: transparent; border-bottom-color: rgba(242, 236, 226, .12); }
-.hero__in { display: grid; gap: 40px; align-items: center; padding-top: clamp(36px, 7vw, 80px); }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 11.5vw, 96px); line-height: .98; letter-spacing: -.015em; margin-top: 16px; text-wrap: balance; }
+.testata--scura { background: var(--notte); border-bottom-color: rgba(242, 236, 226, .12); }
+.hero { position: relative; overflow: hidden; padding-block: 0 clamp(64px, 9vw, 112px); }
+.hero__in { display: grid; gap: 28px; padding-top: clamp(32px, 6vw, 72px); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 11.5vw, 84px); line-height: .98; letter-spacing: -.015em; margin-top: 16px; text-wrap: balance; }
 .hero h1 em { font-style: italic; color: var(--ottone-chiaro); }
 .hero__sotto { margin-top: 20px; max-width: 46ch; font-size: clamp(17px, 1.8vw, 20px); color: var(--avorio-2); }
 .hero__azioni { display: grid; gap: 12px; margin-top: 32px; }
 .hero__nota { margin-top: 16px; font-size: 14px; color: var(--avorio-2); display: flex; gap: 8px; align-items: flex-start; max-width: 52ch; }
 .hero__nota .i { width: 18px; height: 18px; margin-top: 2px; color: var(--ottone-chiaro); }
 @media (min-width: 560px) { .hero__azioni { grid-template-columns: auto auto; justify-content: start; } }
-@media (min-width: 1024px) { .hero__in { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 56px; } }
+@media (min-width: 1024px) {
+  .hero__in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "testa tv" "corpo tv"; column-gap: 64px; row-gap: 0; }
+  .hero__testa { grid-area: testa; align-self: end; }
+  .hero__tv { grid-area: tv; align-self: center; }
+  .hero__corpo { grid-area: corpo; align-self: start; }
+}
 
 /* Televisore disegnato in CSS con lo schermo vero dentro */
 .tv-mock { position: relative; }
@@ -398,13 +404,13 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
 
 /* Fasce orarie (presentazione) */
 .giornata { margin-top: 44px; display: grid; gap: 12px; }
-.giornata__fascia { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px; border-radius: 18px; background: var(--carta); box-shadow: 0 0 0 1px var(--linea); }
-.giornata__ore { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 15px; line-height: 1.35; }
-.giornata__ore span { display: block; font-weight: 450; color: var(--grigio); }
-.giornata h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.05; }
-.giornata p { margin-top: 6px; font-size: 15px; color: var(--grigio); }
+.giornata__fascia { padding: 18px 20px; border-radius: 18px; background: var(--avorio); box-shadow: 0 0 0 1px var(--linea); }
+.giornata__ore { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; letter-spacing: .04em; color: var(--ottone); }
+.giornata h3 { margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.05; }
+.giornata p:not(.giornata__ore) { margin-top: 6px; font-size: 15px; color: var(--grigio); }
+.giornata strong { font-weight: 650; color: var(--inchiostro); }
 .giornata__fascia--fuori { background: transparent; box-shadow: inset 0 0 0 1.5px var(--linea); }
-.barra-ore { display: none; }
+.barra-ore, .barra-ore__scala { display: none; }
 @media (min-width: 900px) {
   .barra-ore { display: block; position: relative; margin-top: 44px; height: 64px; border-radius: 14px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 18 - 1px), var(--linea) calc(100% / 18 - 1px) calc(100% / 18)); box-shadow: inset 0 0 0 1px var(--linea); }
   .barra-ore__seg { position: absolute; top: 8px; bottom: 8px; border-radius: 10px; display: flex; align-items: center; padding: 0 14px; font-size: 14px; font-weight: 650; color: var(--avorio); background: var(--notte); white-space: nowrap; overflow: hidden; }
@@ -412,7 +418,6 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
   .barra-ore__seg:nth-child(3) { background: #3D6146; }
   .barra-ore__scala { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--grigio); font-variant-numeric: tabular-nums; }
   .giornata { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .giornata__fascia { grid-template-columns: 1fr; }
 }
 
 /* Punti di forza */
@@ -430,8 +435,10 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
 @media (min-width: 560px) { .finale__azioni { grid-template-columns: auto auto; justify-content: start; } }
 
 /* Barra fissa in basso sul telefono (presentazione) */
-.barra-mobile { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; transform: translate3d(0, 0, 0); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--notte); border-top: 1px solid rgba(242, 236, 226, .16); }
+.barra-mobile { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; transform: translate3d(0, 0, 0); transition: transform .35s var(--ease), visibility 0s; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--notte); border-top: 1px solid rgba(242, 236, 226, .16); }
 .barra-mobile .btn { min-height: 50px; padding: 0 10px; font-size: 15px; }
+.barra-mobile .btn--linea { color: var(--avorio); }
+.barra-mobile.is-nascosta { transform: translate3d(0, calc(100% + 2px), 0); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
 .con-barra { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 @media (min-width: 900px) { .barra-mobile { display: none; } .con-barra { padding-bottom: 0; } }
 
@@ -461,7 +468,10 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
 .numeri li { position: relative; padding-left: 46px; min-height: 32px; counter-increment: n; }
 .numeri li::before { content: counter(n); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--inchiostro); color: var(--avorio); font-size: 14px; font-weight: 650; }
 .numeri strong { font-weight: 650; }
-.consigli { margin-top: 40px; display: grid; gap: 12px; }
+.titolo--dopo { margin-top: 72px; }
+.intro--fine { margin-top: 48px; }
+.intro a { color: var(--ottone); text-underline-offset: 3px; }
+.consigli { margin-top: 32px; display: grid; gap: 12px; }
 .consiglio { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 18px; border-radius: 18px; background: var(--notte); color: var(--avorio); }
 .consiglio .i { width: 26px; height: 26px; color: var(--ottone-chiaro); stroke-width: 1.6; }
 .consiglio h3 { font-size: 17px; font-weight: 650; }
@@ -471,6 +481,7 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
 @media (min-width: 900px) { .consigli { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Menù completo (pagina del QR) */
+.menu-stretto { max-width: 760px; }
 .menu-testa { padding-block: 28px 8px; }
 .menu-testa h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 12vw, 72px); line-height: 1; margin-top: 10px; }
 .menu-stato { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 15px; color: var(--grigio); }
@@ -512,6 +523,7 @@ dialog::backdrop { background: rgba(15, 20, 18, .62); }
 .nf h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 7vw, 48px); line-height: 1.05; text-wrap: balance; }
 .nf p { color: var(--grigio); }
 .nf .btn { justify-self: center; margin-top: 8px; }
+.nf__link { justify-self: center; }
 
 /* Comparsa allo scorrimento (solo transform e opacity) */
 .js [data-rivela] { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .8s var(--ease), transform .8s var(--ease); }

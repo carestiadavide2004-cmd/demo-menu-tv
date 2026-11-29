@@ -367,7 +367,7 @@
   }
   if (NORMALE) protezioni();
   // il service worker serve solo allo schermo vero (non alle miniature nel pannello e nella presentazione)
-  if (NORMALE && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (NORMALE && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js', { scope: 'tv.html' }).catch(() => {});
 
   const avvia = () => {
     if (avviata) return;
