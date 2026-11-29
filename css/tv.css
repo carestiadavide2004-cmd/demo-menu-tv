@@ -203,6 +203,9 @@ body.tv.mostra-comandi { cursor: auto; }
 .tv-ruota { position: fixed; left: 24px; right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 10; text-align: center; font: 500 15px/1.4 var(--sans); color: var(--testo-2); }
 .tv-noscript { position: fixed; inset: 0; display: grid; place-items: center; font: 500 20px/1.4 var(--sans); color: var(--testo); background: var(--fondo); }
 
+/* nella miniatura del pannello la foto resta ferma: si riscrive a ogni lettera */
+.in-anteprima .scena .kb img { animation: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .scena, .scena.is-attiva, .scena.is-uscita { transform: none; transition: opacity 1.2s linear; }
   .scena.is-attiva .kb img, .scena.is-uscita .kb img { animation: none; }

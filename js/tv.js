@@ -202,9 +202,13 @@
   }
 
   /* ---------- Striscia scorrevole ---------- */
+  let tickerFatto = '';
   function preparaTicker() {
     const track = $('#tickerTrack'), box = $('#tickerMsg');
     const msg = String(dati.messaggio || '').trim();
+    const firma = msg + '|' + box.offsetWidth;
+    if (firma === tickerFatto) return; // stesso testo: la striscia continua senza ripartire
+    tickerFatto = firma;
     track.classList.remove('is-scorre');
     if (!msg) { track.innerHTML = ''; return; }
     if (RIDOTTO) { track.innerHTML = `<span class="ticker__fermo">${esc(msg)}</span>`; track.style.width = '100%'; return; }
@@ -265,6 +269,7 @@
     if (nuovo && !nuovo.classList.contains('is-attiva')) { nuovo.classList.remove('is-uscita'); void nuovo.offsetWidth; nuovo.classList.add('is-attiva'); }
     attuale = id;
     stage.dataset.scena = id;
+    if (ANTEPRIMA && parent !== window) parent.postMessage({ tipo: 'scena', id }, location.origin);
     stage.style.setProperty('--durata', durata(id) + 's');
     riavviaProgress();
   }
@@ -343,6 +348,7 @@
   }
 
   /* ---------- Avvio ---------- */
+  if (ANTEPRIMA) document.documentElement.classList.add('in-anteprima');
   OT.applicaAspetto(dati);
   scala();
   addEventListener('resize', scala);

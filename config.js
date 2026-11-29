@@ -63,7 +63,7 @@ window.CONFIG = {
     promoTitolo: 40, promoSottotitolo: 80, promoNota: 18,
     messaggio: 140,
     eventoTitolo: 34, eventoDescrizione: 60,
-    voceNome: 30,
+    voceNome: 30, voceNota: 32,
     maxEventi: 8
   },
 

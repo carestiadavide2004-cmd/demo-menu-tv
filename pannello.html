@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pannello dello schermo · Ottone</title>
+<meta name="description" content="Dal telefono cambi promozione, eventi, prezzi e messaggi dello schermo TV del locale. L'anteprima si aggiorna mentre scrivi.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1412">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Pannello dello schermo · Ottone">
+<meta property="og:description" content="Cambia il menù sulla TV del locale dal telefono, in pochi secondi.">
+<meta property="og:url" content="https://carestiadavide2004-cmd.github.io/demo-menu-tv/pannello.html">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-menu-tv/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="fonts/instrument-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="config.js" defer></script>
+<script src="js/dati.js" defer></script>
+<script src="js/pannello.js" defer></script>
+<script src="js/sito.js" defer></script>
+</head>
+<body class="pagina-pannello">
+<a class="salta" href="#modulo">Vai alle modifiche</a>
+
+<header class="testata pan-top">
+  <div class="contenitore pan-top__in">
+    <a class="marchio" href="index.html" aria-label="Ottone: torna alla presentazione"><svg viewBox="0 0 2609 779" aria-hidden="true"><use href="#logo"/></svg></a>
+    <div class="pan-top__titolo">
+      <p class="pan-top__nome">Pannello</p>
+      <span class="badge-demo">Progetto dimostrativo</span>
+    </div>
+    <a class="btn btn--linea btn--piccolo" href="tv.html" target="_blank" rel="noopener">
+      <span class="pan-top__apri-corto">Schermo</span><span class="pan-top__apri-lungo">Apri lo schermo TV</span>
+      <svg class="i" aria-hidden="true"><use href="#i-esterno"/></svg><span class="sr-only">(si apre in una nuova scheda)</span>
+    </a>
+  </div>
+</header>
+
+<div class="pan-griglia">
+  <section class="anteprima" id="anteprima" aria-label="Anteprima dal vivo dello schermo">
+    <div class="contenitore anteprima__in">
+      <div class="anteprima__tv"><iframe id="tvAnteprima" src="tv.html?anteprima=1" title="Anteprima dello schermo TV" tabindex="-1"></iframe></div>
+      <div class="anteprima__info">
+        <p class="anteprima__vivo"><span class="punto-vivo" aria-hidden="true"></span>Dal vivo</p>
+        <p class="anteprima__scena" id="anteprimaScena">Rotazione delle scene</p>
+        <p class="anteprima__stato" id="statoModifiche" aria-live="polite">Nessuna modifica da salvare</p>
+        <button class="anteprima__grande" id="btnGrande" type="button" aria-pressed="false" aria-controls="anteprima">Ingrandisci</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="pan-main" id="modulo">
+    <div class="contenitore">
+      <div class="nota-demo">
+        <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong>Come funziona la demo:</strong> le modifiche restano in questo browser. Apri lo schermo in un'altra scheda: quando premi <strong>Salva</strong> si aggiorna da solo. Nella versione vera il pannello è online e aggiorna tutte le TV del locale.</p>
+      </div>
+
+      <form id="pannello" class="sezioni" novalidate>
+
+        <details class="sez" name="sezioni" data-scena="promo" id="sez-promo">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-promo"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Promozione del giorno</span><span class="sez__riassunto" data-riassunto="promo"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <div class="campo" data-scroll-margine>
+              <label for="promoTitolo">Titolo</label>
+              <input id="promoTitolo" type="text" data-campo="promo.titolo" data-limite="promoTitolo" autocomplete="off" enterkeyhint="next" aria-describedby="promoTitolo-sotto">
+              <p class="campo__sotto" id="promoTitolo-sotto"><span class="campo__errore" hidden></span><span class="contatore"></span></p>
+            </div>
+            <div class="campo" data-scroll-margine>
+              <label for="promoSotto">Sottotitolo</label>
+              <textarea id="promoSotto" rows="2" data-campo="promo.sottotitolo" data-limite="promoSottotitolo" autocomplete="off" aria-describedby="promoSotto-sotto"></textarea>
+              <p class="campo__sotto" id="promoSotto-sotto"><span class="campo__errore" hidden></span><span class="contatore"></span></p>
+            </div>
+            <div class="campo-riga">
+              <div class="campo" data-scroll-margine>
+                <label for="promoPrezzo">Prezzo</label>
+                <div class="input-euro"><input id="promoPrezzo" type="text" inputmode="decimal" data-prezzo="promo.prezzo" data-vuoto-ok autocomplete="off" placeholder="es. 18" aria-describedby="promoPrezzo-sotto"><span aria-hidden="true">€</span></div>
+                <p class="campo__sotto" id="promoPrezzo-sotto"><span class="campo__errore" hidden></span></p>
+              </div>
+              <div class="campo" data-scroll-margine>
+                <label for="promoNota">Sotto il prezzo</label>
+                <input id="promoNota" type="text" data-campo="promo.nota" data-limite="promoNota" autocomplete="off" placeholder="es. a persona" aria-describedby="promoNota-sotto">
+                <p class="campo__sotto" id="promoNota-sotto"><span class="campo__errore" hidden></span><span class="contatore"></span></p>
+              </div>
+            </div>
+            <fieldset class="campo">
+              <legend>Foto</legend>
+              <div class="foto-scelta" id="galleriaFoto"></div>
+            </fieldset>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="eventi" id="sez-eventi">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-calendario"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Eventi</span><span class="sez__riassunto" data-riassunto="eventi"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <p class="sez__intro">Sullo schermo compaiono i prossimi 4 eventi, in quest'ordine. Quelli passati non vengono mostrati.</p>
+            <ol class="ev-lista" id="listaEventi"></ol>
+            <div class="sez__azioni">
+              <button type="button" class="btn btn--linea btn--piccolo" id="btnAggiungiEvento"><svg class="i" aria-hidden="true"><use href="#i-piu"/></svg>Aggiungi evento</button>
+              <button type="button" class="link-btn" id="btnOrdinaEventi">Metti in ordine di data</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="" id="sez-messaggio">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-messaggio"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Messaggio scorrevole</span><span class="sez__riassunto" data-riassunto="messaggio"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <p class="sez__intro">Scorre nella striscia in basso, in tutte le scene.</p>
+            <div class="campo" data-scroll-margine>
+              <label for="messaggio">Testo del messaggio</label>
+              <textarea id="messaggio" rows="4" data-campo="messaggio" data-limite="messaggio" autocomplete="off" aria-describedby="messaggio-sotto"></textarea>
+              <p class="campo__sotto" id="messaggio-sotto"><span class="campo__errore" hidden></span><span class="contatore"></span></p>
+            </div>
+            <div class="sez__azioni"><button type="button" class="link-btn" id="btnSeparatore">Aggiungi il separatore «·» tra due frasi</button></div>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="caffetteria" id="sez-caffetteria">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-tazza"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Caffetteria</span><span class="sez__riassunto" data-riassunto="caffetteria"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <p class="sez__intro">Cambia nome, dettaglio e prezzo. Spegni l'interruttore per nascondere una voce senza cancellarla.</p>
+            <ul class="voci" id="vociCaffetteria" data-lista="caffetteria"></ul>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="aperitivi" id="sez-aperitivi">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-calice"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Aperitivi e cocktail</span><span class="sez__riassunto" data-riassunto="aperitivi"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <p class="sez__intro">Con più di 5 voci visibili lo schermo nasconde i dettagli, per lasciare i nomi grandi e leggibili.</p>
+            <ul class="voci" id="vociAperitivi" data-lista="aperitivi"></ul>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="" id="sez-scene">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-scene"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Scene</span><span class="sez__riassunto" data-riassunto="scene"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <p class="sez__intro">Scegli quali scene girano sullo schermo e per quanti secondi resta ognuna (da 8 a 20).</p>
+            <ul class="scene-lista" id="listaScene"></ul>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="" id="sez-fasce">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-orologio"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Fasce orarie</span><span class="sez__riassunto" data-riassunto="fasce"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <p class="sez__intro">Nella fascia la scena principale torna una volta sì e una no, alternata alle altre scelte. Fuori dalle fasce girano tutte le scene attive.</p>
+            <ul class="fasce-lista" id="listaFasce"></ul>
+          </div>
+        </details>
+
+        <details class="sez" name="sezioni" data-scena="" id="sez-aspetto">
+          <summary>
+            <span class="sez__icona" aria-hidden="true"><svg class="i"><use href="#i-palette"/></svg></span>
+            <span class="sez__testi"><span class="sez__titolo">Aspetto</span><span class="sez__riassunto" data-riassunto="aspetto"></span></span>
+            <svg class="freccia i" aria-hidden="true"><use href="#i-giu"/></svg>
+          </summary>
+          <div class="sez__corpo">
+            <fieldset class="campo">
+              <legend>Tema</legend>
+              <div class="temi">
+                <label class="tema-card tema-card--scuro"><input type="radio" name="tema" value="scuro"><span class="tema-card__vista" aria-hidden="true"><b></b><i></i><i></i><i></i></span><span class="tema-card__nome">Scuro</span></label>
+                <label class="tema-card tema-card--chiaro"><input type="radio" name="tema" value="chiaro"><span class="tema-card__vista" aria-hidden="true"><b></b><i></i><i></i><i></i></span><span class="tema-card__nome">Chiaro</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="campo">
+              <legend>Colore d'accento</legend>
+              <div class="accenti" id="listaAccenti"></div>
+            </fieldset>
+          </div>
+        </details>
+      </form>
+
+      <section class="ripristina" aria-labelledby="ripTitolo">
+        <h2 id="ripTitolo">Ricominciare da capo?</h2>
+        <p>"Ripristina demo" cancella le modifiche salvate in questo browser e rimette i contenuti di esempio.</p>
+        <button type="button" class="btn btn--linea btn--piccolo" id="btnRipristina">Ripristina demo</button>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer class="piede">
+  <div class="contenitore piede__in">
+    <div>
+      <a class="marchio" href="index.html" aria-label="Ottone: presentazione"><svg viewBox="0 0 2609 779" aria-hidden="true"><use href="#logo"/></svg></a>
+      <p class="piede__testo">Il menù sulla TV del locale, aggiornato dal telefono.</p>
+    </div>
+    <div class="piede__link">
+      <h2>Pagine</h2>
+      <ul><li><a href="index.html">Presentazione</a></li><li><a href="tv.html">Schermo TV</a></li><li><a href="come-installare.html">Come installarlo</a></li><li><a href="menu.html">Menù completo</a></li></ul>
+    </div>
+    <div class="piede__link">
+      <h2>Informazioni</h2>
+      <ul><li><a href="privacy.html">Privacy</a></li></ul>
+    </div>
+    <p class="piede__legale"><span data-legale></span><span class="badge-demo">Progetto dimostrativo</span></p>
+  </div>
+</footer>
+
+<div class="barra-salva" id="barraSalva">
+  <button type="button" class="btn btn--linea" id="btnAnnulla" disabled>Annulla modifiche</button>
+  <button type="button" class="btn btn--primario" id="btnSalva">Salva</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<dialog id="dlgRipristina" aria-labelledby="dlgRipTitolo" aria-describedby="dlgRipTesto">
+  <div class="dlg">
+    <h2 id="dlgRipTitolo">Ripristinare la demo?</h2>
+    <p id="dlgRipTesto">Le modifiche salvate in questo browser verranno cancellate e torneranno i contenuti di esempio. Lo schermo si aggiorna subito.</p>
+    <div class="dlg__azioni">
+      <button type="button" class="btn btn--linea" data-chiudi>Annulla</button>
+      <button type="button" class="btn btn--pericolo" id="btnConfermaRipristino">Sì, ripristina</button>
+    </div>
+  </div>
+</dialog>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 2609 779"><g transform="translate(20.0 750.0) scale(1 -1)"><path fill="currentColor" d="M223 -9Q145 -9 99.5 55Q54 119 54 243Q54 317 71 388Q88 459 118 520.5Q148 582 187.5 629.5Q227 677 272.5 703.5Q318 730 366 730Q444 730 489.5 666.5Q535 603 535 478Q535 404 518 333Q501 262 471 200.5Q441 139 401.5 91.5Q362 44 316.5 17.5Q271 -9 223 -9ZM221 17Q258 17 293.5 46.5Q329 76 360.5 127.5Q392 179 416 246.5Q440 314 453.5 390Q467 466 467 544Q467 704 368 704Q331 704 295.5 674.5Q260 645 228.5 593.5Q197 542 173 474.5Q149 407 135.5 331Q122 255 122 177Q122 17 221 17ZM652 -9Q618 -9 599 18Q580 45 593 105L676 467Q679 482 664 482L626 482Q612 482 612 495Q612 502 617 506Q622 510 629 510L665 510Q688 510 692 531L716 638Q719 649 730 649L771 649Q785 649 782 636L757 525Q754 510 769 510L826 510Q843 510 843 497Q843 482 822 482L768 482Q746 482 741 461L657 95Q652 73 658.5 60.5Q665 48 681 48Q704 48 723.5 74Q743 100 765 173Q769 186 778 186Q785 186 787 180Q789 174 784 158Q765 90 742.5 54Q720 18 697 4.5Q674 -9 652 -9ZM934 -9Q900 -9 881 18Q862 45 875 105L958 467Q961 482 946 482L908 482Q894 482 894 495Q894 502 899 506Q904 510 911 510L947 510Q970 510 974 531L998 638Q1001 649 1012 649L1053 649Q1067 649 1064 636L1039 525Q1036 510 1051 510L1108 510Q1125 510 1125 497Q1125 482 1104 482L1050 482Q1028 482 1023 461L939 95Q934 73 940.5 60.5Q947 48 963 48Q986 48 1005.5 74Q1025 100 1047 173Q1051 186 1060 186Q1067 186 1069 180Q1071 174 1066 158Q1047 90 1024.5 54Q1002 18 979 4.5Q956 -9 934 -9ZM1262 -9Q1200 -9 1164 42.5Q1128 94 1128 182Q1128 247 1149 307Q1170 367 1204.5 414Q1239 461 1281.5 488.5Q1324 516 1367 516Q1429 516 1465 465Q1501 414 1501 325Q1501 260 1480 200Q1459 140 1424.5 93Q1390 46 1347.5 18.5Q1305 -9 1262 -9ZM1260 15Q1292 15 1322.5 46Q1353 77 1378 128Q1403 179 1418 241.5Q1433 304 1433 367Q1433 492 1368 492Q1337 492 1306 461.5Q1275 431 1250.5 380Q1226 329 1211 266.5Q1196 204 1196 141Q1196 15 1260 15ZM1585 13L1680 412Q1685 434 1681.5 446.5Q1678 459 1663 459Q1645 459 1623.5 432.5Q1602 406 1575 332Q1571 319 1561 319Q1546 319 1553 337Q1575 406 1599.5 445Q1624 484 1649 500Q1674 516 1695 516Q1728 516 1742 491.5Q1756 467 1743 411L1718 303Q1717 296 1721 295Q1725 294 1728 300Q1767 381 1803 428.5Q1839 476 1871 496Q1903 516 1929 516Q1966 516 1983 486Q2000 456 1983 394L1907 104Q1900 76 1906 62Q1912 48 1928 48Q1948 48 1967.5 74.5Q1987 101 2008 175Q2011 186 2021 186Q2029 186 2030.5 180Q2032 174 2030 166Q2011 98 1989 59.5Q1967 21 1944.5 6Q1922 -9 1899 -9Q1863 -9 1845 21Q1827 51 1843 114L1920 404Q1931 443 1923.5 458Q1916 473 1902 473Q1880 473 1852 445.5Q1824 418 1795 370.5Q1766 323 1738 263Q1710 203 1687.5 138Q1665 73 1651 11Q1648 0 1637 0L1596 0Q1582 0 1585 13ZM2192 -9Q2139 -9 2107 32.5Q2075 74 2075 150Q2075 216 2098.5 281Q2122 346 2160 399Q2198 452 2243.5 484Q2289 516 2332 516Q2379 516 2399.5 493.5Q2420 471 2420 433Q2420 388 2388.5 343.5Q2357 299 2300.5 264Q2244 229 2168 212Q2146 207 2145 187Q2144 180 2144 172.5Q2144 165 2144 158Q2144 101 2163.5 72Q2183 43 2217 43Q2255 43 2290.5 78Q2326 113 2350 177Q2353 186 2362 186Q2368 186 2369.5 181Q2371 176 2369 169Q2337 81 2291.5 36Q2246 -9 2192 -9ZM2155 250Q2153 243 2157.5 238.5Q2162 234 2169 236Q2231 253 2273 287.5Q2315 322 2336.5 365Q2358 408 2358 449Q2358 491 2325 491Q2296 491 2262 457Q2228 423 2199 368Q2170 313 2155 250Z"/><circle cx="2493.5" cy="75.0" r="75.0" style="fill:var(--logo-punto,currentColor)"/></g></symbol>
+  <symbol id="i-esterno" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+  <symbol id="i-giu" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-su" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-promo" viewBox="0 0 24 24"><path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-messaggio" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 12h7M17 12h.5"/></symbol>
+  <symbol id="i-tazza" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></symbol>
+  <symbol id="i-calice" viewBox="0 0 24 24"><path d="M7 3h10l-.6 5a4.4 4.4 0 0 1-8.8 0zM12 12.5V20M8.5 20.5h7M7.4 7h9.2"/></symbol>
+  <symbol id="i-scene" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="10" rx="1.5"/><path d="M7 19h12a2 2 0 0 0 2-2V9"/></symbol>
+  <symbol id="i-orologio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.3-.8c-.4-1.1.4-2.2 1.6-2.2H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/></symbol>
+  <symbol id="i-piu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-spunta" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-occhio" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+</body>
+</html>
