@@ -18,9 +18,9 @@ window.CONFIG = {
     nome: 'Ottone',
     sottotitolo: 'Caffè e cocktail · Pescara',
     indirizzo: 'Via Esempio 12, 65121 Pescara',
-    telefono: '085 000 0000',
-    telefonoLink: '+390850000000',
-    whatsapp: '393000000000',
+    telefono: '324 080 6426',
+    telefonoLink: '+393240806426',
+    whatsapp: '393240806426',
     instagram: '@ottone.pescara',          // profilo di fantasia
     urlSito: 'https://carestiadavide2004-cmd.github.io/demo-menu-tv/'
   },
@@ -118,7 +118,7 @@ window.CONFIG = {
       { id: 'e4', traGiorni: 6, ora: '11:00', titolo: 'Brunch abruzzese', descrizione: 'Su prenotazione, anche vegetariano' }
     ],
 
-    messaggio: 'Stasera musica dal vivo dalle 21:30 · Chiedi il tagliere del giorno · Prenota il tuo tavolo al banco o allo 085 000 0000',
+    messaggio: 'Stasera musica dal vivo dalle 21:30 · Chiedi il tagliere del giorno · Prenota il tuo tavolo al banco o al 324 080 6426',
 
     caffetteria: [
       { id: 'c1', nome: 'Espresso', nota: '', prezzo: 1.2 },

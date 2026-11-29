@@ -39,3 +39,8 @@
 - Font: Instrument Serif + Instrument Sans, scaricati in fonts/ (licenza OFL).
 - Le immagini delle scene in index.html (assets/img/schermate) sono screenshot dello schermo vero, fatti con i contenuti di esempio.
 - Nell'intestazione del pannello, sotto i 480px, il badge dice "Demo" (per stare in una riga); nel footer resta "Progetto dimostrativo".
+
+## Numero di telefono e WhatsApp (aggiornamento)
+- Telefono e WhatsApp usano il numero vero 324 080 6426 (config.js: `telefono`, `telefonoLink`, `whatsapp`), anche nel messaggio scorrevole ("…al banco o al 324 080 6426").
+- Le schermate delle scene (assets/img/schermate) e l'anteprima social sono state rifatte: prima nel messaggio scorrevole si vedeva il numero finto.
+- Se nel browser c'era un messaggio salvato dal pannello con il vecchio numero, al caricamento prende da solo quello di config.js (dati.js → normalizza).

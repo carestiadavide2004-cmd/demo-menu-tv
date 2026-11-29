@@ -66,6 +66,8 @@
     });
     ['eventi', 'caffetteria', 'aperitivi', 'fasce'].forEach(k => { if (!Array.isArray(out[k])) out[k] = p[k]; });
     if (typeof out.messaggio !== 'string') out.messaggio = p.messaggio;
+    // un messaggio salvato con il vecchio numero di esempio prende quello di config.js
+    out.messaggio = out.messaggio.split('allo 085 000 0000').join('al ' + C.attivita.telefono).split('085 000 0000').join(C.attivita.telefono);
     if (!C.accenti.some(a => a.id === out.aspetto.accento)) out.aspetto.accento = p.aspetto.accento;
     if (out.aspetto.tema !== 'chiaro') out.aspetto.tema = 'scuro';
     if (!C.galleria.some(g => g.id === out.promo.foto)) out.promo.foto = p.promo.foto;
