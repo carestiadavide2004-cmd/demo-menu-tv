@@ -137,7 +137,7 @@ window.CONFIG = {
 
     aperitivi: [
       { id: 'a1', nome: 'Spritz', nota: 'prosecco, bitter all\'arancia, soda', prezzo: 6 },
-      { id: 'a2', nome: 'Hugo', nota: 'sambuco, menta e bollicine', prezzo: 6.5 },
+      { id: 'a2', nome: 'Hugo', nota: 'sambuco, menta e bollicine', prezzo: 6.5, nascosta: true },
       { id: 'a3', nome: 'Negroni', nota: 'gin, vermut rosso, bitter', prezzo: 8 },
       { id: 'a4', nome: 'Gin tonic', nota: 'gin d\'Abruzzo e tonica', prezzo: 8 },
       { id: 'a5', nome: 'Calice di Pecorino', nota: 'bianco fresco delle colline', prezzo: 5 },

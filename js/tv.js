@@ -79,7 +79,6 @@
       <div class="aper__testo">
         <p class="eyebrow">${fa ? `Dalle ${esc(fa.dalle)} alle ${esc(fa.alle)}` : 'Tutto il giorno'}</p>
         <h2 class="sc-title">Aperitivo</h2>
-        <p class="sc-note">Ogni calice arriva con il nostro tagliere di benvenuto</p>
         <ul class="carta carta--una" style="--righe:${Math.max(1, aper.length)}">${htmlVoci(aper)}</ul>
       </div>
       <div class="aper__foto kb"><img src="assets/img/scene/spritz-tramonto-1280.webp" srcset="${srcset('scene', 'spritz-tramonto')}" sizes="910px" alt="" width="1280" height="1561" decoding="async" style="object-position:50% 60%"></div>
@@ -113,8 +112,8 @@
     <section class="scena scena--qr" data-scena="qr" aria-label="${esc(C.nomiScene.qr)}">
       <div>
         <p class="eyebrow">Menù completo</p>
-        <h2 class="qr__titolo">Inquadra e sfoglia <em>il menù</em></h2>
-        <p class="qr__sotto">Prezzi, allergeni e tutti i cocktail sul tuo telefono. Senza scaricare nessuna app.</p>
+        <h2 class="qr__titolo">Inquadra e sfoglia<br><em>il menù</em></h2>
+        <p class="qr__sotto">Prezzi, allergeni e tutti i cocktail sul tuo telefono.<br>Senza scaricare nessuna app.</p>
       </div>
       <figure class="qr__box">
         <div class="qr__code">${qrSvg(C.qr.menu)}</div>
@@ -125,14 +124,14 @@
     <section class="scena scena--social" data-scena="social" aria-label="${esc(C.nomiScene.social)}">
       <div>
         <p class="eyebrow">Seguici</p>
-        <h2 class="sc-title">Le serate, i nuovi cocktail, <em>la proposta del giorno</em></h2>
+        <h2 class="sc-title">Le serate,<br>i nuovi cocktail,<br><em>la proposta del giorno</em></h2>
         <p class="soc__handle"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>${esc(a.instagram)}</p>
         <div class="soc__qr"><div class="qr__code">${qrSvg(C.qr.social)}</div><p>Inquadra il codice per seguirci su Instagram</p></div>
       </div>
       <div class="soc__foto" aria-hidden="true">
-        <figure class="polaroid"><img src="assets/img/promo/cornetto-cappuccino-640.webp" alt="" width="640" height="360" decoding="async"></figure>
-        <figure class="polaroid"><img src="assets/img/promo/cocktail-bancone-640.webp" alt="" width="640" height="360" decoding="async"></figure>
-        <figure class="polaroid"><img src="assets/img/promo/espresso-640.webp" alt="" width="640" height="360" decoding="async"></figure>
+        <figure class="polaroid"><img src="assets/img/promo/cornetto-cappuccino-640.webp" srcset="${srcset('promo', 'cornetto-cappuccino', [640, 1280])}" sizes="364px" alt="" width="640" height="360" decoding="async" style="object-position:40% 50%"></figure>
+        <figure class="polaroid"><img src="assets/img/promo/cocktail-bancone-640.webp" srcset="${srcset('promo', 'cocktail-bancone', [640, 1280])}" sizes="364px" alt="" width="640" height="360" decoding="async" style="object-position:50% 50%"></figure>
+        <figure class="polaroid"><img src="assets/img/sito/bartender-640.webp" srcset="${srcset('sito', 'bartender', [640, 1280])}" sizes="364px" alt="" width="640" height="427" decoding="async" style="object-position:22% 50%"></figure>
       </div>
     </section>`;
 
@@ -144,35 +143,62 @@
     preparaTicker();
   }
 
-  /* ---------- Testi che non escono mai dal riquadro ---------- */
+  /* ---------- Testi che non escono mai dal riquadro ----------
+     Prima si rimpicciolisce il testo fino a un minimo; oltre il minimo si taglia con i puntini.
+     Le misure usano clientHeight (righe reali), non scrollHeight: le grazie del font "sbordano" di qualche pixel. */
   function adattaTesto(el, max, min, righe) {
-    if (!el) return;
+    if (!el) return max;
     let fs = max;
     el.classList.remove('taglia'); el.style.webkitLineClamp = '';
     el.style.fontSize = fs + 'px';
     const troppo = () => {
       const lh = parseFloat(getComputedStyle(el).lineHeight) || fs * 1.2;
-      return el.scrollHeight > lh * righe + 4 || el.scrollWidth > el.clientWidth + 2;
+      return el.clientHeight > lh * righe + 2 || el.scrollWidth > el.clientWidth + 2;
     };
-    while (troppo() && fs > min) { fs -= 2; el.style.fontSize = fs + 'px'; }
+    while (troppo() && fs > min) { fs = Math.max(min, fs - 2); el.style.fontSize = fs + 'px'; }
     if (troppo()) { el.classList.add('taglia'); el.style.webkitLineClamp = righe; }
+    return fs;
   }
-  function adattaLista(ul, max, min) {
-    if (!ul) return;
+  // stessi elementi in colonne vicine (es. eventi): tutti alla stessa grandezza, quella del più lungo
+  function adattaGruppo(els, max, min, righe) {
+    if (!els.length) return;
     let fs = max;
-    ul.style.setProperty('--fs', fs + 'px');
-    const troppo = () => [...ul.children].some(li => li.scrollHeight > li.clientHeight + 1) ||
+    els.forEach(el => { fs = Math.min(fs, adattaTesto(el, max, min, righe)); });
+    els.forEach(el => adattaTesto(el, fs, fs, righe));
+  }
+  const spazioUtile = ul => { const cs = getComputedStyle(ul); return ul.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); };
+  function altezzaContenuto(ul) {
+    const inizio = ul.offsetTop + parseFloat(getComputedStyle(ul).paddingTop);
+    let fine = inizio;
+    for (const li of ul.children) fine = Math.max(fine, li.offsetTop + li.offsetHeight);
+    return fine - inizio;
+  }
+  // liste: prima rimpicciolisce, poi toglie le note, poi (solo per nomi lunghissimi) mette i puntini
+  function adattaLista(ul, max, min, minConNote) {
+    if (!ul || !ul.children.length) return;
+    const righe = Math.max(1, parseInt(ul.style.getPropertyValue('--righe'), 10) || ul.children.length);
+    const imposta = fs => { ul.style.setProperty('--fs', fs + 'px'); ul.style.setProperty('--gap', Math.round(fs * .3) + 'px'); };
+    const troppo = () => altezzaContenuto(ul) > spazioUtile(ul) + 1 ||
       [...ul.querySelectorAll('.voce__nome')].some(n => n.scrollWidth > n.clientWidth + 1);
-    while (troppo() && fs > min) { fs -= 2; ul.style.setProperty('--fs', fs + 'px'); }
+    const prova = (da, a) => { let fs = da; imposta(fs); while (troppo() && fs > a) { fs -= 2; imposta(fs); } return fs; };
+    ul.classList.remove('senza-note');
+    let fs = prova(max, minConNote || min);
+    if (troppo() && ul.querySelector('.voce__nota')) { ul.classList.add('senza-note'); fs = prova(max, min); }
+    // lo spazio che avanza va tra le righe (con un massimo, così la lista non si "sfilaccia")
+    if (righe > 1) {
+      const libero = spazioUtile(ul) - altezzaContenuto(ul);
+      ul.style.setProperty('--gap', Math.round(fs * .3 + Math.min(fs * .9, Math.max(0, libero) / (righe - 1))) + 'px');
+    }
   }
   function adattaTutto() {
-    adattaLista(sceneEl.querySelector('.carta--due'), 46, 36);
-    adattaLista(sceneEl.querySelector('.carta--una'), 46, 36);
+    adattaLista(sceneEl.querySelector('.carta--due'), 46, 38, 40);
+    adattaLista(sceneEl.querySelector('.carta--una'), 46, 38, 40);
     adattaTesto(sceneEl.querySelector('.promo__titolo'), 150, 96, 2);
     adattaTesto(sceneEl.querySelector('.promo__sotto'), 40, 32, 2);
+    adattaTesto(sceneEl.querySelector('.bollino__prezzo'), 104, 56, 1);
     adattaTesto(sceneEl.querySelector('.bollino__nota'), 30, 24, 2);
-    sceneEl.querySelectorAll('.evento__titolo').forEach(el => adattaTesto(el, 58, 44, 3));
-    sceneEl.querySelectorAll('.evento__desc').forEach(el => adattaTesto(el, 32, 28, 3));
+    adattaGruppo([...sceneEl.querySelectorAll('.evento__titolo')], 58, 44, 3);
+    adattaGruppo([...sceneEl.querySelectorAll('.evento__desc')], 32, 28, 3);
   }
 
   /* ---------- Striscia scorrevole ---------- */
@@ -334,7 +360,8 @@
     setInterval(controllaVersione, 30000);
   }
   if (NORMALE) protezioni();
-  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // il service worker serve solo allo schermo vero (non alle miniature nel pannello e nella presentazione)
+  if (NORMALE && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   const avvia = () => {
     if (avviata) return;
