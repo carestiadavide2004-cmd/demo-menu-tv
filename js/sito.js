@@ -105,7 +105,9 @@
     const d = OT.carica(), now = new Date(), a = C.attivita;
     const stato = OT.statoApertura(now);
     const st = $('#menuStato');
-    if (st) st.innerHTML = `<strong class="${stato.aperto ? '' : 'is-chiuso'}">${stato.aperto ? 'Aperto ora' : 'Chiuso ora'}</strong><span>${esc(OT.testoApertura(now))}</span><span>${esc(a.indirizzo)}</span>`;
+    // "Aperto ora · fino alle 01:30" (senza ripetere "Aperto")
+    const orario = stato.aperto ? OT.testoApertura(now).replace(/^Aperto\s+/i, '') : OT.testoApertura(now);
+    if (st) st.innerHTML = `<strong class="${stato.aperto ? '' : 'is-chiuso'}">${stato.aperto ? 'Aperto ora' : 'Chiuso ora'}</strong><span>${esc(orario)}</span><span>${esc(a.indirizzo)}</span>`;
     const voci = l => OT.vociVisibili(l).map(v => `
       <li class="menu-voce"><span class="menu-voce__nome">${esc(v.nome)}</span><span class="menu-voce__prezzo">${OT.euro(v.prezzo)}</span>${v.nota ? `<span class="menu-voce__nota">${esc(v.nota)}</span>` : ''}</li>`).join('');
     $('#menuCaffetteria').innerHTML = voci(d.caffetteria);
@@ -116,7 +118,7 @@
       if (d.scene.promo.attiva && String(p.titolo).trim()) {
         boxPromo.innerHTML = `
           <img src="assets/img/promo/${g.id}-640.webp" srcset="assets/img/promo/${g.id}-640.webp 640w, assets/img/promo/${g.id}-1280.webp 1280w" sizes="(min-width: 760px) 680px, 100vw" alt="${esc(g.nome)}" width="640" height="360" loading="lazy" decoding="async" style="object-position:${g.pos}">
-          <div class="menu-promo__testo"><p class="eyebrow">Proposta del giorno</p><h3>${esc(p.titolo)}</h3>${p.sottotitolo ? `<p>${esc(p.sottotitolo)}</p>` : ''}${p.prezzo !== '' && !isNaN(Number(p.prezzo)) ? `<p class="menu-promo__prezzo">${OT.euroTv(p.prezzo)}${p.nota ? ' · ' + esc(p.nota) : ''}</p>` : ''}</div>`;
+          <div class="menu-promo__testo"><h3>${esc(p.titolo)}</h3>${p.sottotitolo ? `<p>${esc(p.sottotitolo)}</p>` : ''}${p.prezzo !== '' && !isNaN(Number(p.prezzo)) ? `<p class="menu-promo__prezzo">${OT.euroTv(p.prezzo)}${p.nota ? `<span>${esc(p.nota)}</span>` : ''}</p>` : ''}</div>`;
       } else boxPromo.closest('section').hidden = true;
     }
     const ev = OT.eventiProssimi(d, now, 8);

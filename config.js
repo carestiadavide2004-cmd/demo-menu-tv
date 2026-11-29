@@ -115,7 +115,7 @@ window.CONFIG = {
       { id: 'e1', traGiorni: 0, ora: '21:30', titolo: 'Jazz al bancone', descrizione: 'Trio dal vivo, ingresso libero' },
       { id: 'e2', traGiorni: 2, ora: '19:00', titolo: 'Degustazione di Pecorino', descrizione: 'Tre calici e assaggi, 15 €' },
       { id: 'e3', traGiorni: 4, ora: '18:30', titolo: 'Aperitivo con dj set', descrizione: 'Vinili soul e funk fino alle 22' },
-      { id: 'e4', traGiorni: 6, ora: '11:00', titolo: 'Brunch della domenica', descrizione: 'Su prenotazione, anche vegetariano' }
+      { id: 'e4', traGiorni: 6, ora: '11:00', titolo: 'Brunch abruzzese', descrizione: 'Su prenotazione, anche vegetariano' }
     ],
 
     messaggio: 'Stasera musica dal vivo dalle 21:30 · Chiedi il tagliere del giorno · Prenota il tuo tavolo al banco o allo 085 000 0000',
