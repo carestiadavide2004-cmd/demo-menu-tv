@@ -13,4 +13,6 @@ Tutte da **Pexels** (licenza Pexels: uso gratuito, anche commerciale). Scaricate
 | sito/bar-interno-*.webp | https://www.pexels.com/photo/19689233/ |
 | sito/bartender-*.webp | https://www.pexels.com/photo/11538297/ |
 
+Le immagini in `schermate/` sono screenshot dello schermo TV di questa demo: contengono le foto elencate sopra.
+
 Font: Instrument Serif e Instrument Sans (SIL Open Font License). Libreria QR: qrcode-generator di Kazuhiko Arase (MIT).
